@@ -1,0 +1,820 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Folio · Research Radar</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      color: #242536;
+      background: #f7f8fb;
+      font: 16px/1.5 system-ui;
+    }
+    header,
+    nav,
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    header {
+      background: white;
+      border-bottom: 1px solid #dedfe8;
+      padding: 15px 5%;
+      flex-wrap: wrap;
+    }
+    strong {
+      font: bold 29px Georgia;
+      letter-spacing: -1px;
+      margin-right: 22px;
+    }
+    strong span {
+      color: #6651c7;
+    }
+    button,
+    input,
+    textarea,
+    select,
+    a {
+      font: inherit;
+      color: inherit;
+    }
+    button,
+    select,
+    a {
+      cursor: pointer;
+      background: white;
+      border: 1px solid #dddde7;
+      border-radius: 9px;
+      padding: 9px 13px;
+      font-size: 14px;
+      font-weight: 550;
+      text-decoration: none;
+    }
+    button:hover,
+    a:hover {
+      background: #efebff;
+    }
+    nav button {
+      border: 0;
+      color: #616574;
+    }
+    nav .on,
+    .tag {
+      background: #eeeaff;
+      color: #5541ad;
+    }
+    .primary,
+    a {
+      background: #5642b6;
+      color: white;
+      border: 0;
+    }
+    .primary:hover,
+    a:hover {
+      background: #44319f;
+    }
+    .push {
+      margin-left: auto;
+    }
+    main {
+      width: 90%;
+      max-width: 1340px;
+      margin: 26px auto;
+    }
+    .hero {
+      background: #e8e5fc;
+      position: relative;
+      overflow: hidden;
+      padding: 26px 32px;
+      border-radius: 17px;
+      margin-bottom: 24px;
+    }
+    canvas {
+      position: absolute;
+      right: 0;
+      top: 0;
+      width: 54%;
+      height: 100%;
+    }
+    h1,
+    h2,
+    h3 {
+      font-family: Georgia;
+      font-weight: normal;
+      line-height: 1.16;
+      margin: 9px 0;
+      position: relative;
+    }
+    h1 {
+      font-size: 40px;
+      letter-spacing: -1px;
+    }
+    h2 {
+      font-size: 29px;
+    }
+    h3 {
+      font-size: 23px;
+    }
+    small,
+    .muted {
+      color: #646878;
+      font-size: 13px;
+    }
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 1.7px;
+      font-weight: 700;
+      color: #54449e;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 42% 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    article,
+    .paper,
+    input,
+    textarea,
+    dialog {
+      background: white;
+      border: 1px solid #dfe1ea;
+      border-radius: 14px;
+    }
+    article {
+      padding: 27px;
+      min-width: 0;
+    }
+    input,
+    textarea {
+      width: 100%;
+      padding: 12px;
+      border-radius: 9px;
+    }
+    input {
+      font-size: 15px;
+      min-width: 0;
+    }
+    .paper {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 17px 19px;
+      margin: 12px 0;
+      font-size: 16px;
+      line-height: 1.4;
+      font-weight: 560;
+    }
+    .paper.active {
+      border-color: #7058d1;
+      box-shadow: 0 0 0 1px #7058d1;
+      background: #f5f3ff;
+    }
+    .tag {
+      display: inline-block;
+      font: 600 12px system-ui;
+      border-radius: 6px;
+      padding: 4px 8px;
+    }
+    .t1 {
+      background: #def3ef;
+      color: #226854;
+    }
+    .t2 {
+      background: #ffeade;
+      color: #974917;
+    }
+    .paper .row {
+      margin-bottom: 9px;
+    }
+    p {
+      color: #4b5061;
+      margin: 13px 0;
+      overflow-wrap: anywhere;
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid #e6e6ef;
+      margin: 22px 0;
+    }
+    textarea {
+      resize: vertical;
+      min-height: 190px;
+      line-height: 1.7;
+      margin-top: 8px;
+      background: #fcfcfe;
+    }
+    dialog {
+      width: min(450px, 94%);
+      padding: 24px;
+    }
+    dialog::backdrop {
+      background: #21213855;
+    }
+    dialog input,
+    dialog select {
+      margin: 6px 0 15px;
+    }
+    footer {
+      margin: 22px 0;
+      color: #646878;
+      font-size: 14px;
+    }
+    .row {
+      flex-wrap: wrap;
+    }
+    .search {
+      flex-wrap: nowrap;
+    }
+    .search select {
+      max-width: 42%;
+    }
+    button,
+    article {
+      overflow-wrap: anywhere;
+    }
+    #notice {
+      color: #9e342b;
+    }
+    @media (max-width: 850px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      #list {
+        max-height: 300px;
+        overflow: auto;
+        padding: 2px;
+      }
+      nav {
+        order: 3;
+        width: 100%;
+        gap: 0;
+      }
+      nav button {
+        flex: 1;
+        padding: 8px;
+      }
+      article,
+      .hero {
+        padding: 19px;
+      }
+      canvas {
+        opacity: 0.3;
+      }
+      h1 {
+        font-size: 33px;
+      }
+      h2 {
+        font-size: 25px;
+      }
+      main {
+        margin-top: 16px;
+      }
+    }
+    @media (max-width: 600px) {
+      header {
+        gap: 5px;
+        padding: 10px 3%;
+      }
+      strong {
+        font-size: 22px;
+        margin: 0;
+      }
+      header button {
+        padding: 8px 6px;
+        font-size: 13px;
+      }
+      #cloud {
+        max-width: 29%;
+      }
+      textarea {
+        font-size: 16px;
+      }
+    }
+  </style>
+  <header>
+    <strong><span>◫</span> Folio</strong>
+    <nav id="tabs"></nav>
+    <button
+      class="push"
+      id="cloud"
+      onclick="sync()"
+      style="font-size: 13px; border: 0; color: #50419c"
+    >
+      Connecting…</button
+    ><button id="discover" onclick="discoverPapers()">Find papers</button
+    ><button onclick="editTopics()">Topics</button
+    ><button class="primary" onclick="add.showModal()">＋ Add paper</button>
+  </header>
+  <main>
+    <div class="hero">
+      <canvas width="1200" height="320"></canvas>
+      <div class="eyebrow" id="stamp"></div>
+      <h1 id="heading"></h1>
+      <div id="count" style="position: relative"></div>
+    </div>
+    <div id="notice" role="alert"></div>
+    <div class="grid">
+      <section>
+        <div class="row search">
+          <input
+            type="search"
+            id="query"
+            placeholder="Search papers and notes…"
+            aria-label="Search papers and notes"
+          /><select id="topic" aria-label="Topic">
+            <option value="">All topics</option>
+          </select>
+        </div>
+        <div id="list"></div>
+      </section>
+      <article id="detail"></article>
+    </div>
+    <footer class="row">
+      Personal server · Use one account per installation.
+      <button onclick="backup()">Export backup</button
+      ><button onclick="file.click()">Import backup</button
+      ><input hidden type="file" id="file" accept=".json" />
+    </footer>
+  </main>
+  <dialog id="prefsDialog">
+    <form id="prefForm">
+      <h3>Research interests</h3>
+      <p>
+        Enter one topic per line for Crossref search. Topic names are sent to
+        Crossref when you search. Include a method, species or specific question
+        if you like.
+      </p>
+      <textarea id="fields" aria-label="Research topics" required></textarea>
+      <p class="muted">Changing topics keeps your existing papers and notes.</p>
+      <div class="row">
+        <button type="button" onclick="prefsDialog.close()">Cancel</button
+        ><button class="primary push">Save topics</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="add">
+    <form id="form">
+      <h3>Add a paper</h3>
+      Title<input required name="t" />Paper URL<input
+        required
+        type="url"
+        name="u"
+        pattern="https?://.+"
+        placeholder="https://"
+      />Topic<select id="category" name="c"></select>
+      <div class="row">
+        <button type="button" onclick="add.close()">Cancel</button
+        ><button class="primary push">Add to library</button>
+      </div>
+    </form>
+  </dialog>
+  <script>
+    const ctx = document.querySelector("canvas").getContext("2d");
+    for (let i = 0; i < 136; i++)
+      for (let j = 0; j < 39; j++) {
+        let x = i * 9,
+          y =
+            162 +
+            Math.sin(i / 17 + j / 23) * 82 +
+            (j - 19) * (4 + 3 * Math.sin(i / 13));
+        ctx.fillStyle = "rgba(87,58,188," + i / 180 + ")";
+        ctx.beginPath();
+        ctx.arc(x, y, 1 + i / 95, 0, 7);
+        ctx.fill();
+      }
+    const topics = ["Cross-species", "Machine learning", "AI & health"],
+      views = ["Daily digest", "Library", "My notes"],
+      key = "folio-personal-v1",
+      esc = (s) =>
+        String(s ?? "")
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll('"', "&quot;");
+    const seed = [];
+    let data = JSON.parse(localStorage.getItem(key) || "null") || seed,
+      v = 0,
+      sel = 0;
+    function save() {
+      try {
+        persist();
+        schedule();
+        notice.textContent = "";
+        return true;
+      } catch {
+        notice.textContent =
+          "Storage unavailable. Export a backup before closing.";
+        return false;
+      }
+    }
+    function valid(p) {
+      return (
+        p &&
+        typeof p.u === "string" &&
+        (!p.d || typeof p.d === "string") &&
+        (!p.field || typeof p.field === "string") &&
+        typeof p.t === "string" &&
+        /^https?:\/\//i.test(p.u) &&
+        [0, 1, 2].includes(p.c) &&
+        (!p.n || typeof p.n === "string")
+      );
+    }
+    function merge(rows) {
+      if (!Array.isArray(rows) || !rows.every(valid)) throw Error();
+      for (let p of rows.reverse()) {
+        let old = data.find((r) => r.u === p.u);
+        if (!old) data.unshift(p);
+        else if (!old.n && p.n) old.n = p.n;
+        else if (old.n && p.n && old.n !== p.n && !old.n.includes(p.n))
+          old.n += "\n\n" + p.n;
+      }
+      save();
+    }
+    topics.forEach((t, i) => {
+      topic.add(new Option(t, i));
+      category.add(new Option(t, i));
+    });
+    function view(i) {
+      v = i;
+      query.value = topic.value = "";
+      sel = -1;
+      render();
+    }
+    function tag(p) {
+      return '<span class="tag t' + p.c + '">' + esc(field(p)) + "</span>";
+    }
+    function render(edit = true) {
+      let day = data
+          .map((p) => p.d || "")
+          .sort()
+          .pop(),
+        ids = data
+          .map((p, i) => i)
+          .filter((i) => {
+            let p = data[i];
+            return (
+              (v === 1 || (v === 0 ? !!day && p.d === day : p.n?.trim())) &&
+              (!topic.value || field(p) === topic.value) &&
+              [p.t, p.n, p.s, p.w]
+                .join(" ")
+                .toLowerCase()
+                .includes(query.value.toLowerCase())
+            );
+          });
+      tabs.innerHTML = views
+        .map(
+          (t, i) =>
+            '<button class="' +
+            (v === i ? "on" : "") +
+            '" onclick="view(' +
+            i +
+            ')">' +
+            t +
+            "</button>",
+        )
+        .join("");
+      stamp.textContent = v
+        ? "PERSONAL RESEARCH LIBRARY"
+        : !day
+          ? "DISCOVER PAPERS"
+          : new Date(day + "T12:00")
+              .toLocaleDateString("en-GB", {
+                weekday: "long",
+                day: "numeric",
+                month: "long",
+                year: "numeric",
+              })
+              .toUpperCase();
+      heading.textContent = [
+        "Morning research radar",
+        "Paper library",
+        "Reading notes",
+      ][v];
+      count.textContent =
+        ids.length +
+        (ids.length === 1 ? " paper · " : " papers · ") +
+        ids.filter((i) => data[i].read).length +
+        " read";
+      if (edit && !ids.includes(sel)) sel = ids[0];
+      list.innerHTML =
+        ids
+          .map((i) => {
+            let p = data[i];
+            return (
+              '<button class="paper ' +
+              (i === sel ? "active" : "") +
+              '" onclick="sel=' +
+              i +
+              ';render();if(innerWidth<851)detail.scrollIntoView()"><div class=row>' +
+              tag(p) +
+              "<small class=push>" +
+              (p.n?.trim() ? "✎ Notes  " : "") +
+              (p.read ? "✓ Read" : "") +
+              "</small></div>" +
+              esc(p.t) +
+              "</button>"
+            );
+          })
+          .join("") || "<p>No matching papers.</p>";
+      if (!edit) return;
+      let p = data[sel];
+      if (!p) {
+        detail.textContent =
+          v === 2
+            ? "Write a note on any paper to find it here."
+            : "Choose Topics, then Find papers, or add a paper using its URL.";
+        return;
+      }
+      detail.innerHTML =
+        "<div class=row>" +
+        tag(p) +
+        "<small>" +
+        esc(p.date) +
+        "</small></div><h2>" +
+        esc(p.t) +
+        "</h2><p>" +
+        esc(p.s) +
+        "</p>" +
+        (p.w
+          ? "<b>Why it matters for your work</b><p>" + esc(p.w) + "</p>"
+          : "") +
+        '<div class=row><a target="_blank" rel="noopener noreferrer" href="' +
+        esc(p.u) +
+        '">Open paper</a><button id=mark>' +
+        (p.read ? "✓ Read · Undo" : "Mark as read") +
+        '</button></div><hr><div class=row><h3>Reading notes</h3><small id=saved class=push>Autosave on</small></div><textarea id=notes aria-label="Reading notes" placeholder="Key findings, questions, ideas for my research…"></textarea>';
+      notes.value = p.n || "";
+      notes.oninput = () => {
+        p.n = notes.value;
+        saved.textContent = save() ? "Saved on device" : "Unsaved";
+        render(false);
+      };
+      mark.onclick = () => {
+        p.read = !p.read;
+        save();
+        render();
+      };
+    }
+    query.oninput = topic.onchange = () => render();
+    form.onsubmit = (e) => {
+      e.preventDefault();
+      let { t, u, c } = Object.fromEntries(new FormData(form));
+      merge([{ t, u, c: 0, field: c }]);
+      menus();
+      add.close();
+      form.reset();
+      view(1);
+      sel = data.findIndex((p) => p.u === u);
+      render();
+    };
+    function backup() {
+      let a = document.createElement("a");
+      a.href = URL.createObjectURL(
+        new Blob([JSON.stringify(data)], { type: "application/json" }),
+      );
+      a.download = "Folio-library.json";
+      a.click();
+    }
+    file.onchange = async () => {
+      try {
+        merge(JSON.parse(await file.files[0].text()));
+        menus();
+        view(1);
+      } catch {
+        notice.textContent = "Choose a valid Folio JSON backup.";
+      }
+      file.value = "";
+    };
+    const defaults = [
+      "Single-cell biology",
+      "Machine learning",
+      "Comparative genomics",
+    ];
+    let cache = JSON.parse(localStorage.getItem("folio-personal-sync") || "{}"),
+      interests = cache.interests || defaults,
+      busy = false,
+      timer,
+      again = false;
+    function field(p) {
+      return p.field || topics[p.c];
+    }
+    function menus() {
+      let old = topic.value,
+        cat = category.value;
+      topic.length = 1;
+      category.length = 0;
+      for (let x of new Set([...interests, ...data.map(field)]))
+        topic.add(new Option(x, x));
+      interests.forEach((x) => category.add(new Option(x, x)));
+      topic.value = old;
+      if (topic.selectedIndex < 0) topic.selectedIndex = 0;
+      if (interests.includes(cat)) category.value = cat;
+    }
+    function persist() {
+      localStorage.setItem(key, JSON.stringify(data));
+      localStorage.setItem(
+        "folio-personal-sync",
+        JSON.stringify({ ...cache, interests }),
+      );
+    }
+    function schedule() {
+      cloud.textContent = "Saving…";
+      clearTimeout(timer);
+      timer = setTimeout(sync, 550);
+    }
+    function combine(base, mine, theirs) {
+      const local = new Map(mine.map((p) => [p.u, p])),
+        original = new Map(base.map((p) => [p.u, p]));
+      for (const r of theirs) {
+        let l = local.get(r.u),
+          b = original.get(r.u) || {};
+        if (!l) {
+          local.set(r.u, { ...r });
+          continue;
+        }
+        let out = { ...r, ...l };
+        for (let k of ["n", "read", "d", "field", "s", "w", "date"]) {
+          if ((l[k] === b[k] || l[k] === undefined) && r[k] !== undefined)
+            out[k] = r[k];
+          else if (
+            k === "n" &&
+            r.n &&
+            l.n &&
+            r.n !== b.n &&
+            r.n !== l.n &&
+            !l.n.includes(r.n)
+          ) {
+            out.n = r.n.includes(l.n)
+              ? r.n
+              : l.n + "\n\n—— Other device · review both versions ——\n" + r.n;
+          }
+        }
+        local.set(r.u, out);
+      }
+      return [...local.values()].sort((a, b) =>
+        (b.d || "").localeCompare(a.d || ""),
+      );
+    }
+    function redraw() {
+      let url = data[sel]?.u,
+        focus = document.activeElement === document.getElementById("notes"),
+        pos = focus ? [notes.selectionStart, notes.selectionEnd] : [];
+      return () => {
+        menus();
+        sel = data.findIndex((x) => x.u === url);
+        render(!focus);
+        if (focus && sel >= 0 && notes.value !== (data[sel].n || "")) {
+          notes.value = data[sel].n || "";
+          notes.setSelectionRange(...pos);
+          saved.textContent = "Updated from cloud · review note";
+        }
+      };
+    }
+    async function sync() {
+      if (busy) {
+        again = true;
+        return;
+      }
+      busy = true;
+      try {
+        let res = await fetch("/api/sync", { cache: "no-store" });
+        if (!res.ok) throw Error(res.status);
+        let { owner, lib, prefs } = await res.json();
+        if (cache.owner && cache.owner !== owner) {
+          cloud.textContent = "Account changed · sync paused";
+          return;
+        }
+        cache.owner = owner;
+        const put = async (payload) => {
+          let r = await fetch("/api/sync", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "X-Folio": "sync" },
+            body: JSON.stringify({ user: owner, ...payload }),
+          });
+          if (r.status === 409) again = true;
+          if (!r.ok) throw Error(r.status);
+        };
+        let remote = JSON.parse(lib?.body || "[]"),
+          other = JSON.parse(prefs?.topics || "null"),
+          refresh = redraw(),
+          before = JSON.stringify([data, interests]);
+        if (other && !cache.pending) interests = other;
+        else if (
+          other &&
+          cache.pending &&
+          JSON.stringify(other) !== JSON.stringify(cache.previous) &&
+          JSON.stringify(other) !== JSON.stringify(interests)
+        )
+          interests = [...new Set([...interests, ...other])].slice(0, 40);
+        data = combine(cache.base || [], data, remote);
+        cache.base = structuredClone(remote);
+        cache.previous = other;
+        persist();
+        if (before !== JSON.stringify([data, interests])) refresh();
+        if (!other || cache.pending) {
+          let snapshot = interests;
+          await put({ topics: snapshot, rev: prefs?.rev || 0 });
+          cache.previous = snapshot;
+          if (snapshot === interests) cache.pending = false;
+        }
+        let snapshot = JSON.stringify(data);
+        if (snapshot !== JSON.stringify(remote)) {
+          await put({ body: data, rev: lib?.rev || 0 });
+          cache.base = JSON.parse(snapshot);
+        }
+        persist();
+        if (snapshot !== JSON.stringify(data) || cache.pending) again = true;
+        cloud.textContent = again ? "Saving…" : "✓ Synced";
+      } catch (e) {
+        cloud.textContent =
+          e.message === "413"
+            ? "Library full · export backup"
+            : e.message === "401"
+              ? "Sign in to sync"
+              : "Sync pending · retry";
+      } finally {
+        busy = false;
+        if (again) {
+          again = false;
+          schedule();
+        }
+      }
+    }
+    function editTopics() {
+      fields.value = interests.join("\n");
+      prefsDialog.showModal();
+    }
+    prefForm.onsubmit = (e) => {
+      e.preventDefault();
+      let values = [
+        ...new Set(
+          fields.value
+            .split("\n")
+            .map((x) => x.trim())
+            .filter(Boolean),
+        ),
+      ];
+      if (
+        !values.length ||
+        values.length > 40 ||
+        values.some((x) => x.length > 100)
+      ) {
+        alert("Enter 1–40 topics, up to 100 characters each.");
+        return;
+      }
+      interests = values;
+      cache.pending = true;
+      menus();
+      save();
+      prefsDialog.close();
+      render();
+    };
+    window.addEventListener("online", sync);
+    window.addEventListener("focus", sync);
+    document.addEventListener("visibilitychange", sync);
+    setInterval(() => {
+      if (!document.hidden) sync();
+    }, 12000);
+    async function discoverPapers() {
+      discover.disabled = true;
+      discover.textContent = "Searching…";
+      try {
+        const res = await fetch("/api/find", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "X-Folio": "sync" },
+          body: JSON.stringify({ topics: interests }),
+        });
+        if (!res.ok) throw Error();
+        const { papers, failed } = await res.json();
+        const day = new Date().toLocaleDateString("sv-SE");
+        for (const p of papers) {
+          p.d = day;
+          const old = data.find((x) => x.u === p.u);
+          if (old) old.d = day;
+        }
+        merge(papers);
+        menus();
+        view(0);
+        notice.textContent = failed
+          ? "Some topics could not be fetched. Retry later."
+          : papers.length
+            ? ""
+            : "No recent matches. Try broader topics.";
+      } catch {
+        notice.textContent =
+          "Search unavailable. Try again later or add a paper manually.";
+      } finally {
+        discover.disabled = false;
+        discover.textContent = "Find papers";
+      }
+    }
+    menus();
+    render();
+    sync();
+  </script>
+</html>
